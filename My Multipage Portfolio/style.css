@@ -562,7 +562,8 @@ a {
 }
 
 .moment-media-grid img,
-.moment-media-grid video {
+.moment-media-grid video,
+.moment-media-grid iframe.moment-youtube-thumb {
     width: 100%;
     aspect-ratio: 4 / 3;
     object-fit: cover;
