@@ -1,0 +1,949 @@
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+    --bg-color: #070d19;
+    --dark-bg: #0c1528;
+    --card-bg: #132038;
+    --text-main: #ffffff;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-bright: #7dd3fc;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --border-color: rgba(148, 163, 184, 0.22);
+    --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.45);
+}
+
+[data-theme="light"] {
+    --bg-color: #f8fafc;
+    --dark-bg: #eef2f6;
+    --card-bg: #ffffff;
+    --text-main: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+    --accent: #0284c7;
+    --accent-bright: #0369a1;
+    --accent-soft: rgba(2, 132, 199, 0.12);
+    --border-color: rgba(15, 23, 42, 0.14);
+    --shadow-lg: 0 18px 36px rgba(15, 23, 42, 0.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.75;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.highlight-accent {
+    color: var(--accent);
+}
+
+/* নেভিগেশন বার ও IS লোগো */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 6%;
+    background: rgba(10, 18, 34, 0.94);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-color);
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+[data-theme="light"] .navbar {
+    background: rgba(248, 250, 252, 0.94);
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: var(--text-main);
+}
+
+.logo .brand-accent {
+    color: var(--accent);
+}
+
+.brand-logo-img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-wrap: wrap;
+}
+
+.nav-links a {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    transition: color 0.22s ease;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--accent);
+}
+
+.theme-btn {
+    padding: 7px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-main);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: 0.2s ease;
+}
+
+.theme-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* হিরো সেকশন */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 44px;
+    padding: 64px 6%;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    flex: 1 1 400px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    border: 1px solid rgba(56, 189, 248, 0.32);
+}
+
+.hero h1 {
+    font-size: 2.55rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 1.06rem;
+    margin-bottom: 16px;
+}
+
+.bio {
+    color: var(--text-secondary);
+    font-size: 1.02rem;
+    margin-bottom: 24px;
+    max-width: 580px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    border: 1px solid var(--accent);
+    transition: all 0.22s ease;
+}
+
+.primary-btn {
+    background: var(--accent);
+    color: #05111f;
+}
+
+.primary-btn:hover {
+    background: var(--accent-bright);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: rgba(56, 189, 248, 0.08);
+    color: var(--text-main);
+}
+
+.secondary-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* হিরো প্রোফাইল ছবি */
+.hero-image {
+    width: 330px;
+    height: 330px;
+    border-radius: 26px;
+    border: 2px solid rgba(56, 189, 248, 0.5);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    flex-shrink: 0;
+    background: var(--card-bg);
+}
+
+.hero-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 90%;
+    transform: scale(2);
+    transform-origin: center 40%;
+    display: block;
+    cursor: pointer;
+    transition: transform 0.35s ease;
+}
+
+.hero-image:hover img {
+    transform: scale(1);
+}
+
+/* সেকশন ও হেডার */
+.section {
+    padding: 64px 6%;
+}
+
+.dark-bg {
+    background: var(--dark-bg);
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-header h2 {
+    font-size: 2.05rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.section-header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+/* ফিল্টার বাটন */
+.filter-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 8px 18px;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 0.92rem;
+    transition: 0.2s ease;
+}
+
+.filter-btn:hover {
+    border-color: var(--accent);
+    color: var(--text-main);
+}
+
+.filter-btn.active {
+    background: var(--accent);
+    color: #05111f;
+    border-color: var(--accent);
+}
+
+/* গ্রিড ও কার্ড */
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+/* শখের কাজ পেজের ফাঁকা জায়গা কমানোর কলাম লেআউট */
+.works-masonry-grid {
+    column-count: 3;
+    column-gap: 24px;
+}
+
+@media (max-width: 960px) {
+    .works-masonry-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .works-masonry-grid {
+        column-count: 1;
+    }
+}
+
+.works-masonry-grid .card {
+    break-inside: avoid;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.48);
+    box-shadow: var(--shadow-lg);
+}
+
+/* যেকোনো ডিজাইন বা ভিডিওর নিজস্ব অনুপাত অনুযায়ী জায়গা নেওয়ার বক্স */
+.natural-media-box {
+    width: 100%;
+    background: #050914;
+    overflow: hidden;
+}
+
+.natural-media-box img,
+.natural-media-box video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.natural-media-box img {
+    cursor: pointer;
+}
+
+/* YouTube এম্বেড ভিডিওর সঠিক ১৬:৯ অনুপাত */
+.video-embed-box {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050914;
+    overflow: hidden;
+}
+
+.video-embed-box iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+.media-wrapper {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background: #050914;
+    overflow: hidden;
+}
+
+.media-wrapper img,
+.media-wrapper video,
+.media-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 0;
+    display: block;
+}
+
+.media-wrapper img {
+    cursor: pointer;
+}
+
+.card-body {
+    padding: 22px 24px;
+}
+
+.tag {
+    display: inline-block;
+    font-size: 0.84rem;
+    color: var(--accent-bright);
+    margin-bottom: 8px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.card-body h3 {
+    font-size: 1.28rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.card-body p {
+    color: var(--text-secondary);
+    font-size: 0.98rem;
+}
+
+/* পড়াশোনা সেকশনের উজ্জ্বল ঠিকানা ও ওয়েবসাইট/ফেইসবুক বাটন */
+.edu-address {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--accent-bright) !important;
+    font-size: 0.95rem !important;
+    font-weight: 600;
+    margin-bottom: 10px !important;
+}
+
+.edu-address svg {
+    width: 16px;
+    height: 16px;
+    fill: var(--accent);
+    flex-shrink: 0;
+}
+
+.edu-links {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+
+.edu-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    background: rgba(56, 189, 248, 0.11);
+    border: 1px solid rgba(56, 189, 248, 0.34);
+    transition: all 0.2s ease;
+}
+
+.edu-link svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+    flex-shrink: 0;
+}
+
+.edu-link:hover {
+    background: var(--accent);
+    color: #05111f;
+    border-color: var(--accent);
+}
+
+.card-page-link {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: var(--accent-bright);
+}
+
+.card-page-link:hover {
+    text-decoration: underline;
+}
+
+.section-footer-btn {
+    text-align: center;
+    margin-top: 32px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* স্মরণীয় ঘটনা পেজের পাশাপাশি গ্রিড */
+.moments-page-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+
+.moment-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 22px;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.moment-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: var(--shadow-lg);
+}
+
+.moment-date {
+    font-size: 0.86rem;
+    color: var(--accent-bright);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.moment-card h3 {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.moment-excerpt {
+    color: var(--text-secondary);
+    font-size: 0.96rem;
+    margin-bottom: 14px;
+}
+
+.moment-media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 10px;
+}
+
+.moment-media-grid img,
+.moment-media-grid video {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: #050914;
+    display: block;
+}
+
+/* বিস্তারিত তথ্য সেকশন */
+.private-box {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 26px;
+    box-shadow: var(--shadow-lg);
+}
+
+.private-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.private-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    background: var(--bg-color);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 0.95rem;
+}
+
+.private-error {
+    color: #f87171;
+    margin-top: 10px;
+    min-height: 20px;
+    font-size: 0.9rem;
+}
+
+.private-details {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.private-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--bg-color);
+    border: 1px solid var(--border-color);
+    flex-wrap: wrap;
+}
+
+.private-label {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+/* অন্যান্য পেজের নিচে হোম পেজে যান বাটন */
+.back-home-wrap {
+    text-align: center;
+    padding: 28px 6% 12px;
+}
+
+/* সোশাল মিডিয়া আইকন ও ফুটার */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 14px;
+}
+
+.social-link {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-secondary);
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.social-link svg {
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+}
+
+.social-link:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.footer {
+    text-align: center;
+    padding: 32px 6%;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 0.94rem;
+    background: var(--dark-bg);
+}
+
+/* লাইটবক্স */
+.lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.lightbox img {
+    max-width: 92vw;
+    max-height: 88vh;
+    border-radius: 12px;
+}
+
+.lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 28px;
+    font-size: 2.2rem;
+    color: #ffffff;
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+}
+
+/* ছবি ও ভিডিওর নিজস্ব সাইজ অনুযায়ী ন্যাচারাল কালেকশন গ্রিড */
+.natural-media-grid {
+    column-count: 3;
+    column-gap: 20px;
+}
+
+@media (max-width: 900px) {
+    .natural-media-grid {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 560px) {
+    .natural-media-grid {
+        column-count: 1;
+    }
+}
+
+.natural-media-item {
+    break-inside: avoid;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: #050914;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.natural-media-item:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: var(--shadow-lg);
+}
+
+.natural-media-item img,
+.natural-media-item video {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.natural-media-item img {
+    cursor: pointer;
+}
+
+/* হোম পেজের স্মরণীয় ঘটনা (শিরোনাম + ছোট ছবির কালেকশন) */
+.home-moments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+}
+
+.moment-preview-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 20px;
+    cursor: pointer;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.moment-preview-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.5);
+    box-shadow: var(--shadow-lg);
+}
+
+.moment-preview-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--text-main);
+}
+
+.moment-mini-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+    gap: 10px;
+}
+
+.moment-mini-gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    display: block;
+}
+
+/* বিস্তারিত ঘটনা দেখার মোডাল */
+.moment-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 15, 0.86);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 950;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.moment-modal-box {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--card-bg);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: var(--shadow-lg);
+}
+
+.moment-modal-close {
+    position: sticky;
+    top: 0;
+    float: right;
+    font-size: 1.8rem;
+    line-height: 1;
+    color: var(--text-secondary);
+    cursor: pointer;
+    background: transparent;
+    border: 0;
+    padding: 4px 8px;
+}
+
+.moment-modal-close:hover {
+    color: var(--accent);
+}
+
+.moment-modal-date {
+    font-size: 0.88rem;
+    color: var(--accent-bright);
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.moment-modal-title {
+    font-size: 1.55rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-main);
+}
+
+.moment-modal-story {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.moment-modal-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+}
+
+.moment-modal-photos img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    cursor: zoom-in;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.moment-modal-photos img:hover {
+    transform: scale(1.02);
+    border-color: var(--accent);
+}
+
+.moment-modal-video {
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    background: #050914;
+    margin-top: 14px;
+    display: block;
+}
+
+/* পাশের ছবিতে যাওয়ার বাটনসহ লাইটবক্স */
+.lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.82);
+    color: #ffffff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1001;
+    transition: 0.2s ease;
+}
+
+.lightbox-nav:hover {
+    background: var(--accent);
+    color: #05111f;
+    border-color: var(--accent);
+}
+
+.lightbox-prev {
+    left: 20px;
+}
+
+.lightbox-next {
+    right: 20px;
+}
+
+.lightbox-counter {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e2e8f0;
+    font-size: 0.92rem;
+    background: rgba(15, 23, 42, 0.8);
+    padding: 5px 14px;
+    border-radius: 999px;
+    z-index: 1001;
+}
