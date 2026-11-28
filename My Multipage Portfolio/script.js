@@ -382,26 +382,18 @@ document.addEventListener("DOMContentLoaded", () => {
         targetContainer.appendChild(expandBtn);
     });
 
-    // ৬. পাসওয়ার্ড সুরক্ষিত বিস্তারিত তথ্য (private.html)
-    const PASS_B64 = "MTIzNA==";
+// ৬. পাসওয়ার্ড সুরক্ষিত বিস্তারিত তথ্য (private.html)
+    const PASS_B64 = "MTIzNDU2"; // পাসওয়ার্ড: 123456
 
-    const ENCODED_RECORDS = [
-        {
-            labelB64: "'4Kao4Ka+4Kau'",
-            valueB64: "4KaB4KaH4KaW4Ka44Kao4KaJ4Kaw4Kak4Ka+4Kaw4Ka/4KaW"
-        },
-        {
-            labelB64: "4KaJ4Kaa4KeN4Kaa4Kak4Ka+",
-            valueB64: "4KaH4KaW4Ka84Ka44KeN4Kaa4KeHIOCmoeCnh+CnjeCmleCnjeCmrw=="
-        },
-        {
-            labelB64: "4Kas4KeB4KCV4KeH4KawIOCnp+CmvuCnng==",
-            valueB64: "4KaH4KaW4Ka84Ka44KeN4Kaa4KeHIOCmoeCnh+CnjeCmleCnjeCmrw=="
-        },
-        {
-            labelB64: "4Ka44KeN4Kaa4KeN4Kaw4Ka/4KaJ4Ka/4Ka44KeN4Kaf4KaP4KawIOCnp+CnjeCmnw==",
-            valueB64: "4KaH4KaW4Ka84Ka44KeN4Kaa4KeHIOCmoeCnh+CnjeCmleCnjeCmrw=="
-        }
+    const PRIVATE_RECORDS = [
+        { label: "নাম", value: "ইফতি সিদ্দিক ইশাম" },
+        { label: "জন্মতারিখ", value: "১৭ এপ্রিল ২০০৯" },
+        { label: "উচ্চতা", value: "৫ ফিট ৮ ইঞ্চি" },
+        { label: "পিতা", value: "মোঃ এখলাছ উদ্দিন" },
+        { label: "মাতা", value: "মোছাঃ শিউলী আক্তার" },
+        { label: "ভাই", value: "১জন (ছোটো)" },
+        { label: "বোন", value: "নাই" },
+        { label: "ভাইয়ের নাম", value: "মোঃ ইফাত সিদ্দিক" }
     ];
 
     function decodeB64(b64Str) {
@@ -421,16 +413,16 @@ document.addEventListener("DOMContentLoaded", () => {
         if (!privateDetails) return;
         privateDetails.innerHTML = "";
 
-        ENCODED_RECORDS.forEach((item) => {
+        PRIVATE_RECORDS.forEach((item) => {
             const row = document.createElement("div");
             row.className = "private-row";
 
             const labelEl = document.createElement("span");
             labelEl.className = "private-label";
-            labelEl.textContent = decodeB64(item.labelB64);
+            labelEl.textContent = item.label;
 
             const valEl = document.createElement("span");
-            valEl.textContent = decodeB64(item.valueB64);
+            valEl.textContent = item.value;
 
             row.appendChild(labelEl);
             row.appendChild(valEl);
