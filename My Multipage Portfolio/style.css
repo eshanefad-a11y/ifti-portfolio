@@ -224,6 +224,32 @@ a {
     color: var(--accent);
 }
 
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.lang-btn {
+    padding: 7px 14px;
+    border-radius: 9px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-main);
+    cursor: pointer;
+    font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    transition: 0.2s ease;
+}
+
+.lang-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
 .theme-btn {
     padding: 7px 15px;
     border-radius: 9px;
@@ -920,6 +946,7 @@ a {
     font-size: 1rem;
     line-height: 1.8;
     margin-bottom: 20px;
+    white-space: pre-line;
 }
 
 .moment-modal-photos {
@@ -1013,11 +1040,4 @@ a {
 
 .gallery-video-footer .yt-open-btn {
     margin-top: 0;
-}
-.moment-modal-story {
-    color: var(--text-secondary);
-    font-size: 1rem;
-    line-height: 1.8;
-    margin-bottom: 20px;
-    white-space: pre-line;
 }

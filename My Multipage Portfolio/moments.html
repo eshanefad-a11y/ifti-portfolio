@@ -20,7 +20,10 @@
             <li><a href="moments.html" class="active">স্মরণীয় ঘটনা</a></li>
             <li><a href="private.html">বিস্তারিত তথ্য</a></li>
         </ul>
-        <button type="button" id="theme-toggle" class="theme-btn">থিম বদলান</button>
+        <div class="nav-controls">
+            <button type="button" id="lang-toggle" class="lang-btn" aria-label="Change Language">EN</button>
+            <button type="button" id="theme-toggle" class="theme-btn">থিম বদলান</button>
+        </div>
     </nav>
 
     <section class="section">
@@ -38,49 +41,36 @@
 
     <footer class="footer">
         <div class="social-links">
-    <!-- Facebook -->
     <a href="https://www.facebook.com/Ifti.Siddik.1037?mibextid=ZbWKwL" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook" title="Facebook">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/>
         </svg>
     </a>
-
-    <!-- Instagram -->
     <a href="https://www.instagram.com/iftisiddik?gwpx=MXAyZ25tYXVqc3gxdQ==" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram" title="Instagram">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zm9.75 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
         </svg>
     </a>
-
-    <!-- Threads -->
     <a href="https://www.threads.com/@iftisiddikisham" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Threads" title="Threads">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.762 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.027c-.893 0-1.63.27-2.192.801l-1.454-1.434c.93-.879 2.16-1.334 3.658-1.334h.038c1.63.012 2.916.53 3.822 1.54.784.875 1.24 2.05 1.358 3.495.557.256 1.077.568 1.547.934 1.158.902 1.884 2.123 2.104 3.532.307 1.964-.255 4.53-2.448 6.678-1.832 1.794-4.104 2.576-7.352 2.6zm.154-11.096c-1.887.108-3.175.87-3.133 1.855.022.495.28.947.727 1.237.54.351 1.292.517 2.094.473 1.087-.06 1.928-.455 2.502-1.174.434-.543.71-1.3.827-2.257a11.77 11.77 0 0 0-3.017-.134z"/>
         </svg>
     </a>
-
-    <!-- Telegram -->
     <a href="https://t.me/Ifti_Siddik_Isham" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Telegram" title="Telegram">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M21.94 4.66a1.1 1.1 0 0 0-1.15-.18L2.83 11.4c-.9.35-.89 1.63.02 1.96l4.57 1.67 1.77 5.54c.26.82 1.32 1.03 1.87.38l2.55-3.04 4.74 3.49c.68.5 1.65.12 1.82-.71L22.97 5.8c.13-.54-.17-.95-1.03-1.14zM9.6 15.1l8.74-7.82-7.12 9.18-.27 3.1-1.35-4.46z"/>
         </svg>
     </a>
-
-    <!-- Twitter / X -->
     <a href="https://x.com/IftiSiddikIsham" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Twitter" title="Twitter">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
         </svg>
     </a>
-
-    <!-- TikTok -->
     <a href="https://www.tiktok.com/@ifti_siddik_isham?_r=1&_t=ZS-9Bml7z3Epmx" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="TikTok" title="TikTok">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
         </svg>
     </a>
-
-    <!-- Gmail -->
     <a href="mailto:eshanefad@gmail.com" class="social-link" aria-label="Gmail" title="Gmail">
         <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/>
