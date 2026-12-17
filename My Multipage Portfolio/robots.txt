@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /private.html
 
-Sitemap: https://your-portfolio-url.com/sitemap.xml
+Sitemap: https://iftisiddik.pages.dev/sitemap.xml
