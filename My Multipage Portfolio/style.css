@@ -12,6 +12,9 @@
     --accent-soft: rgba(56, 189, 248, 0.14);
     --border-color: rgba(148, 163, 184, 0.22);
     --shadow-lg: 0 22px 48px rgba(0, 0, 0, 0.45);
+    --bg-photo-opacity: 0.15;
+    --bg-photo-filter: saturate(0.75) contrast(1.04) brightness(0.62);
+    --dark-section-bg: rgba(9, 17, 34, 0.78);
 }
 
 [data-theme="light"] {
@@ -24,8 +27,11 @@
     --accent: #0284c7;
     --accent-bright: #0369a1;
     --accent-soft: rgba(2, 132, 199, 0.12);
-    --border-color: rgba(15, 23, 42, 0.14);
-    --shadow-lg: 0 18px 36px rgba(15, 23, 42, 0.09);
+    --border-color: rgba(15, 23, 42, 0.16);
+    --shadow-lg: 0 18px 36px rgba(15, 23, 42, 0.10);
+    --bg-photo-opacity: 0.18;
+    --bg-photo-filter: saturate(0.72) contrast(1.02) brightness(0.84);
+    --dark-section-bg: rgba(226, 232, 240, 0.80);
 }
 
 * {
@@ -39,11 +45,91 @@ html {
 }
 
 body {
+    position: relative;
     font-family: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, sans-serif;
     background-color: var(--bg-color);
     color: var(--text-main);
     line-height: 1.75;
     overflow-x: hidden;
+}
+
+/* ডানদিকে ছোট সাইজ ও সামান্য কাত করা ব্যাকগ্রাউন্ড গ্যালারি কালেকশন */
+.bg-gallery-backdrop {
+    position: fixed;
+    top: 4%;
+    right: -3%;
+    width: 44%;
+    max-width: 560px;
+    height: 92%;
+    z-index: -2;
+    pointer-events: none;
+    overflow: hidden;
+    padding: 16px;
+    column-count: 3;
+    column-gap: 10px;
+    opacity: var(--bg-photo-opacity);
+    filter: var(--bg-photo-filter);
+    transform: rotate(4deg);
+    transform-origin: right center;
+}
+
+@media (max-width: 960px) {
+    .bg-gallery-backdrop {
+        width: 58%;
+        right: -5%;
+        column-count: 2;
+    }
+}
+
+@media (max-width: 600px) {
+    .bg-gallery-backdrop {
+        width: 72%;
+        right: -8%;
+        column-count: 2;
+        gap: 8px;
+        column-gap: 8px;
+    }
+}
+
+.bg-gallery-tile {
+    break-inside: avoid;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+}
+
+.bg-gallery-tile:nth-child(odd) {
+    transform: rotate(1.5deg);
+}
+
+.bg-gallery-tile:nth-child(even) {
+    transform: rotate(-1.5deg);
+}
+
+.bg-gallery-tile img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* হালকা অ্যাম্বিয়েন্ট গ্লো */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.11), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(14, 165, 233, 0.07), transparent 48%);
+}
+
+[data-theme="light"] body::before {
+    background:
+        radial-gradient(circle at 15% 15%, rgba(2, 132, 199, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(56, 189, 248, 0.06), transparent 48%);
 }
 
 a {
@@ -64,15 +150,17 @@ a {
     justify-content: space-between;
     align-items: center;
     padding: 15px 6%;
-    background: rgba(10, 18, 34, 0.94);
+    background: rgba(10, 18, 34, 0.90);
     backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-color);
     gap: 16px;
     flex-wrap: wrap;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
 }
 
 [data-theme="light"] .navbar {
-    background: rgba(248, 250, 252, 0.94);
+    background: rgba(255, 255, 255, 0.90);
 }
 
 .logo {
@@ -106,10 +194,29 @@ a {
 }
 
 .nav-links a {
+    position: relative;
     font-size: 0.98rem;
     font-weight: 600;
     color: var(--text-secondary);
+    padding-bottom: 3px;
     transition: color 0.22s ease;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.22s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+    width: 100%;
 }
 
 .nav-links a:hover,
@@ -118,7 +225,7 @@ a {
 }
 
 .theme-btn {
-    padding: 7px 14px;
+    padding: 7px 15px;
     border-radius: 9px;
     border: 1px solid var(--border-color);
     background: var(--card-bg);
@@ -133,38 +240,39 @@ a {
 .theme-btn:hover {
     border-color: var(--accent);
     color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
-/* হিরো সেকশন */
+/* হিরো সেকশন — লেখার পেছনে বক্স ছাড়া ও প্রোফাইল ডানপাশে */
 .hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 44px;
-    padding: 64px 6%;
+    padding: 68px 6%;
     flex-wrap: wrap;
 }
 
 .hero-content {
-    flex: 1 1 400px;
+    flex: 1 1 420px;
 }
 
 .badge {
     display: inline-block;
-    padding: 5px 14px;
+    padding: 5px 15px;
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent-bright);
     font-size: 0.88rem;
     font-weight: 600;
     margin-bottom: 14px;
-    border: 1px solid rgba(56, 189, 248, 0.32);
+    border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
 .hero h1 {
-    font-size: 2.55rem;
+    font-size: 2.6rem;
     font-weight: 700;
-    line-height: 1.25;
+    line-height: 1.24;
     margin-bottom: 10px;
 }
 
@@ -192,7 +300,7 @@ a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 10px 20px;
+    padding: 10px 21px;
     border-radius: 10px;
     font-weight: 600;
     font-size: 0.95rem;
@@ -204,6 +312,7 @@ a {
 .primary-btn {
     background: var(--accent);
     color: #05111f;
+    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.24);
 }
 
 .primary-btn:hover {
@@ -224,11 +333,12 @@ a {
 
 /* হিরো প্রোফাইল ছবি */
 .hero-image {
+    position: relative;
     width: 330px;
     height: 330px;
     border-radius: 26px;
-    border: 2px solid rgba(56, 189, 248, 0.5);
-    box-shadow: var(--shadow-lg);
+    border: 2px solid rgba(56, 189, 248, 0.52);
+    box-shadow: var(--shadow-lg), 0 0 36px rgba(56, 189, 248, 0.14);
     overflow: hidden;
     flex-shrink: 0;
     background: var(--card-bg);
@@ -252,11 +362,16 @@ a {
 
 /* সেকশন ও হেডার */
 .section {
-    padding: 64px 6%;
+    padding: 66px 6%;
 }
 
+/* গাঢ়/পরিপূর্ণ সেকশন লেয়ার — খুব হালকা না হয়ে পরিষ্কার ভারসাম্য বজায় রাখে */
 .dark-bg {
-    background: var(--dark-bg);
+    background: var(--dark-section-bg);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
 }
 
 .section-header {
@@ -317,7 +432,7 @@ a {
     align-items: start;
 }
 
-/* শখের কাজ পেজের ৩ কলাম গ্রিড (ডানপাশে খালি না রেখে পাশাপাশি সাজানোর জন্য) */
+/* শখের কাজ পেজের ৩ কলাম গ্রিড */
 .works-masonry-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -346,17 +461,16 @@ a {
     border: 1px solid var(--border-color);
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.26);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card:hover {
     transform: translateY(-4px);
-    border-color: rgba(56, 189, 248, 0.48);
+    border-color: rgba(56, 189, 248, 0.52);
     box-shadow: var(--shadow-lg);
 }
 
-/* যেকোনো ডিজাইন বা ভিডিওর নিজস্ব অনুপাত অনুযায়ী জায়গা নেওয়ার বক্স */
 .natural-media-box {
     width: 100%;
     background: #050914;
@@ -372,9 +486,13 @@ a {
 
 .natural-media-box img {
     cursor: pointer;
+    transition: transform 0.35s ease;
 }
 
-/* YouTube এম্বেড ভিডিওর সঠিক ১৬:৯ অনুপাত */
+.card:hover .natural-media-box img {
+    transform: scale(1.02);
+}
+
 .video-embed-box {
     position: relative;
     width: 100%;
@@ -390,27 +508,6 @@ a {
     height: 100%;
     border: 0;
     display: block;
-}
-
-.media-wrapper {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    background: #050914;
-    overflow: hidden;
-}
-
-.media-wrapper img,
-.media-wrapper video,
-.media-wrapper iframe {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border: 0;
-    display: block;
-}
-
-.media-wrapper img {
-    cursor: pointer;
 }
 
 .card-body {
@@ -439,7 +536,7 @@ a {
     font-size: 0.98rem;
 }
 
-/* পড়াশোনা সেকশনের উজ্জ্বল ঠিকানা ও ওয়েবসাইট/ফেইসবুক বাটন */
+/* পড়াশোনা সেকশন */
 .edu-address {
     display: inline-flex;
     align-items: center;
@@ -491,18 +588,6 @@ a {
     border-color: var(--accent);
 }
 
-.card-page-link {
-    display: inline-block;
-    margin-top: 12px;
-    font-size: 0.94rem;
-    font-weight: 600;
-    color: var(--accent-bright);
-}
-
-.card-page-link:hover {
-    text-decoration: underline;
-}
-
 .section-footer-btn {
     text-align: center;
     margin-top: 32px;
@@ -512,7 +597,7 @@ a {
     flex-wrap: wrap;
 }
 
-/* স্মরণীয় ঘটনা পেজের পাশাপাশি গ্রিড */
+/* স্মরণীয় ঘটনা পেজের গ্রিড */
 .moments-page-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
@@ -526,13 +611,13 @@ a {
     border-radius: 16px;
     padding: 22px;
     cursor: pointer;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .moment-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(56, 189, 248, 0.5);
+    border-color: rgba(56, 189, 248, 0.52);
     box-shadow: var(--shadow-lg);
 }
 
@@ -641,7 +726,6 @@ a {
     font-weight: 600;
 }
 
-/* অন্যান্য পেজের নিচে হোম পেজে যান বাটন */
 .back-home-wrap {
     text-align: center;
     padding: 28px 6% 12px;
@@ -687,7 +771,8 @@ a {
     border-top: 1px solid var(--border-color);
     color: var(--text-secondary);
     font-size: 0.94rem;
-    background: var(--dark-bg);
+    background: var(--dark-section-bg);
+    backdrop-filter: blur(8px);
 }
 
 /* লাইটবক্স */
@@ -719,7 +804,7 @@ a {
     border: 0;
 }
 
-/* ছবি ও ভিডিওর নিজস্ব সাইজ অনুযায়ী ন্যাচারাল কালেকশন গ্রিড */
+/* ন্যাচারাল কালেকশন গ্রিড */
 .natural-media-grid {
     column-count: 3;
     column-gap: 20px;
@@ -744,7 +829,7 @@ a {
     overflow: hidden;
     border: 1px solid var(--border-color);
     background: #050914;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -765,49 +850,11 @@ a {
     cursor: pointer;
 }
 
-/* হোম পেজের স্মরণীয় ঘটনা (শিরোনাম + ছোট ছবির কালেকশন) */
+/* হোম পেজের স্মরণীয় ঘটনা গ্রিড */
 .home-moments-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 24px;
-}
-
-.moment-preview-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 20px;
-    cursor: pointer;
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.moment-preview-card:hover {
-    transform: translateY(-4px);
-    border-color: rgba(56, 189, 248, 0.5);
-    box-shadow: var(--shadow-lg);
-}
-
-.moment-preview-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 14px;
-    color: var(--text-main);
-}
-
-.moment-mini-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
-    gap: 10px;
-}
-
-.moment-mini-gallery img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 10px;
-    border: 1px solid var(--border-color);
-    display: block;
 }
 
 /* বিস্তারিত ঘটনা দেখার মোডাল */
@@ -905,7 +952,7 @@ a {
     display: block;
 }
 
-/* পাশের ছবিতে যাওয়ার বাটনসহ লাইটবক্স */
+/* লাইটবক্স নেভিগেশন */
 .lightbox-nav {
     position: fixed;
     top: 50%;
@@ -950,4 +997,27 @@ a {
     padding: 5px 14px;
     border-radius: 999px;
     z-index: 1001;
+}
+
+.yt-open-btn {
+    margin-top: 12px;
+    padding: 7px 14px;
+    font-size: 0.88rem;
+}
+
+.gallery-video-footer {
+    padding: 12px 14px 14px;
+    background: var(--card-bg);
+    border-top: 1px solid var(--border-color);
+}
+
+.gallery-video-footer .yt-open-btn {
+    margin-top: 0;
+}
+.moment-modal-story {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 20px;
+    white-space: pre-line;
 }

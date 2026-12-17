@@ -13,7 +13,270 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // ২. ক্যাটাগরি ফিল্টার
+    // ১.৫. ব্যাকগ্রাউন্ডে ডানদিকে গ্যালারির ছবির ছোট ও কাত করা কালেকশন
+    if (typeof GALLERY_DATA_LIST !== "undefined" && !document.querySelector(".bg-gallery-backdrop")) {
+        const bgPhotos = GALLERY_DATA_LIST.filter((item) => item.type === "photo" && item.src);
+        if (bgPhotos.length > 0) {
+            const backdrop = document.createElement("div");
+            backdrop.className = "bg-gallery-backdrop";
+            backdrop.setAttribute("aria-hidden", "true");
+
+            const tilesToRender = [];
+            const targetCount = Math.max(bgPhotos.length, 24);
+            for (let i = 0; i < targetCount; i++) {
+                tilesToRender.push(bgPhotos[i % bgPhotos.length]);
+            }
+
+            backdrop.innerHTML = tilesToRender
+                .map(
+                    (photo) => `
+                <div class="bg-gallery-tile">
+                    <img src="${photo.src}" alt="" loading="lazy" decoding="async">
+                </div>
+            `
+                )
+                .join("");
+
+            document.body.prepend(backdrop);
+        }
+    }
+
+    // সাধারণ, লাইভ, শর্টস, এম্বেড বা সরাসরি আইডি—সব ধরণের YouTube ইনপুট থেকে embed লিংক তৈরি
+    function toYoutubeEmbedUrl(url) {
+        if (!url || !url.trim()) return "";
+        const raw = url.trim();
+
+        if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) {
+            return `https://www.youtube.com/embed/${raw}`;
+        }
+
+        if (raw.includes("/embed/")) {
+            return raw;
+        }
+
+        try {
+            const parsed = new URL(raw);
+            const pathParts = parsed.pathname.split("/").filter(Boolean);
+
+            if (parsed.hostname.includes("youtu.be")) {
+                const id = pathParts[0] || "";
+                return id ? `https://www.youtube.com/embed/${id}` : "";
+            }
+
+            if (parsed.hostname.includes("youtube.com")) {
+                const v = parsed.searchParams.get("v");
+                if (v) return `https://www.youtube.com/embed/${v}`;
+
+                if (pathParts.length >= 2 && ["live", "shorts", "embed", "v"].includes(pathParts[0])) {
+                    return `https://www.youtube.com/embed/${pathParts[1]}`;
+                }
+            }
+        } catch {
+            const match = raw.match(/(?:v=|\/live\/|\/shorts\/|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (match && match[1]) {
+                return `https://www.youtube.com/embed/${match[1]}`;
+            }
+            return raw;
+        }
+
+        return raw;
+    }
+
+    // যেকোনো YouTube লিংক বা embed লিংক থেকে সরাসরি দেখার watch লিংক তৈরি
+    function toYoutubeWatchUrl(url) {
+        if (!url || !url.trim()) return "";
+        const raw = url.trim();
+
+        if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) {
+            return `https://www.youtube.com/watch?v=${raw}`;
+        }
+
+        try {
+            const parsed = new URL(raw);
+            const pathParts = parsed.pathname.split("/").filter(Boolean);
+
+            if (parsed.hostname.includes("youtu.be") && pathParts[0]) {
+                return `https://www.youtube.com/watch?v=${pathParts[0]}`;
+            }
+
+            if (parsed.hostname.includes("youtube.com")) {
+                const v = parsed.searchParams.get("v");
+                if (v) return `https://www.youtube.com/watch?v=${v}`;
+
+                if (pathParts.length >= 2 && ["live", "shorts", "embed", "v"].includes(pathParts[0])) {
+                    return `https://www.youtube.com/watch?v=${pathParts[1]}`;
+                }
+            }
+        } catch {
+            const match = raw.match(/(?:v=|\/live\/|\/shorts\/|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+            if (match && match[1]) {
+                return `https://www.youtube.com/watch?v=${match[1]}`;
+            }
+        }
+
+        return raw;
+    }
+
+    // ২. data.js থেকে শখের কাজ (Works) রেন্ডার করা
+    function buildWorkCard(item) {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.setAttribute("data-category", item.category || "design");
+        if (item.id) card.setAttribute("data-id", item.id);
+
+        let mediaHtml = "";
+        let ytButtonHtml = "";
+
+        if (item.category === "video" && item.youtube) {
+            const embedUrl = toYoutubeEmbedUrl(item.youtube);
+            const watchUrl = toYoutubeWatchUrl(item.youtube);
+
+            mediaHtml = `
+                <div class="video-embed-box">
+                    <iframe src="${embedUrl}" title="${item.title || "YouTube Video"}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            `;
+
+            if (watchUrl) {
+                ytButtonHtml = `
+                    <a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="btn secondary-btn yt-open-btn">
+                        YouTube-এ দেখুন
+                    </a>
+                `;
+            }
+        } else if (item.image) {
+            mediaHtml = `
+                <div class="natural-media-box">
+                    <img src="${item.image}" alt="${item.title || "ডিজাইন কাজ"}" class="zoomable" loading="lazy" decoding="async">
+                </div>
+            `;
+        }
+
+        const accentPart = item.accentTitle ? ` <span class="highlight-accent">${item.accentTitle}</span>` : "";
+
+        card.innerHTML = `
+            ${mediaHtml}
+            <div class="card-body">
+                <span class="tag">${item.tag || ""}</span>
+                <h3>${item.title || ""}${accentPart}</h3>
+                <p>${item.desc || ""}</p>
+                ${ytButtonHtml}
+            </div>
+        `;
+        return card;
+    }
+
+    const worksContainer = document.getElementById("works-container");
+    if (worksContainer && typeof WORKS_DATA_LIST !== "undefined") {
+        worksContainer.innerHTML = "";
+        WORKS_DATA_LIST.forEach((item) => {
+            worksContainer.appendChild(buildWorkCard(item));
+        });
+    }
+
+    const homeWorksContainer = document.getElementById("home-works-container");
+    if (homeWorksContainer && typeof WORKS_DATA_LIST !== "undefined") {
+        homeWorksContainer.innerHTML = "";
+        WORKS_DATA_LIST.filter((item) => item.showOnHome).forEach((item) => {
+            homeWorksContainer.appendChild(buildWorkCard(item));
+        });
+    }
+
+    // ৩. data.js থেকে গ্যালারি (Gallery) রেন্ডার করা
+    function buildGalleryItem(item) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "natural-media-item";
+        wrapper.setAttribute("data-category", item.type === "video" ? "video" : "photo");
+
+        if (item.type === "video" && item.youtube) {
+            const embedUrl = toYoutubeEmbedUrl(item.youtube);
+            const watchUrl = toYoutubeWatchUrl(item.youtube);
+            wrapper.innerHTML = `
+                <div class="video-embed-box">
+                    <iframe src="${embedUrl}" title="${item.title || "YouTube Video"}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                ${watchUrl ? `<div class="gallery-video-footer"><a href="${watchUrl}" target="_blank" rel="noopener noreferrer" class="btn secondary-btn yt-open-btn">YouTube-এ দেখুন</a></div>` : ""}
+            `;
+        } else if (item.src) {
+            wrapper.innerHTML = `
+                <img src="${item.src}" alt="${item.alt || "গ্যালারির ছবি"}" class="zoomable" loading="lazy" decoding="async">
+            `;
+        }
+        return wrapper;
+    }
+
+    const galleryContainer = document.getElementById("gallery-container");
+    if (galleryContainer && typeof GALLERY_DATA_LIST !== "undefined") {
+        galleryContainer.innerHTML = "";
+        GALLERY_DATA_LIST.forEach((item) => {
+            galleryContainer.appendChild(buildGalleryItem(item));
+        });
+    }
+
+    const homeGalleryContainer = document.getElementById("home-gallery-container");
+    if (homeGalleryContainer && typeof GALLERY_DATA_LIST !== "undefined") {
+        homeGalleryContainer.innerHTML = "";
+        GALLERY_DATA_LIST.filter((item) => item.showOnHome).forEach((item) => {
+            homeGalleryContainer.appendChild(buildGalleryItem(item));
+        });
+    }
+
+    // ৪. data.js থেকে স্মরণীয় ঘটনা (Moments) রেন্ডার করা (একাধিক ভিডিও সাপোর্টসহ)
+    function getMomentYoutubeList(item) {
+        const list = [];
+        if (Array.isArray(item.youtubes)) {
+            item.youtubes.forEach((u) => {
+                if (u && u.trim() && !list.includes(u.trim())) list.push(u.trim());
+            });
+        }
+        if (item.youtube && item.youtube.trim() && !list.includes(item.youtube.trim())) {
+            list.unshift(item.youtube.trim());
+        }
+        return list;
+    }
+
+    function buildMomentCard(item) {
+        const article = document.createElement("article");
+        article.className = "moment-card";
+        if (item.id) article.setAttribute("data-id", item.id);
+        article.setAttribute("data-date", item.date || "");
+        article.setAttribute("data-title", item.title || "");
+        article.setAttribute("data-story", item.story || "");
+
+        const ytList = getMomentYoutubeList(item);
+        article.setAttribute("data-youtubes", JSON.stringify(ytList));
+        article.setAttribute("data-youtube", ytList[0] || "");
+
+        const photosHtml = (item.photos || [])
+            .map((p) => `<img src="${p.src}" alt="${p.alt || item.title}" loading="lazy" decoding="async">`)
+            .join("");
+
+        article.innerHTML = `
+            <div class="moment-date">${item.date || ""}</div>
+            <h3>${item.title || ""}</h3>
+            <p class="moment-excerpt">${item.excerpt || item.story || ""}</p>
+            <div class="moment-media-grid">${photosHtml}</div>
+        `;
+        return article;
+    }
+
+    const momentsContainer = document.getElementById("moments-container");
+    if (momentsContainer && typeof MOMENTS_DATA_LIST !== "undefined") {
+        momentsContainer.innerHTML = "";
+        MOMENTS_DATA_LIST.forEach((item) => {
+            momentsContainer.appendChild(buildMomentCard(item));
+        });
+    }
+
+    const homeMomentsContainer = document.getElementById("home-moments-container");
+    if (homeMomentsContainer && typeof MOMENTS_DATA_LIST !== "undefined") {
+        homeMomentsContainer.innerHTML = "";
+        MOMENTS_DATA_LIST.filter((item) => item.showOnHome).forEach((item) => {
+            homeMomentsContainer.appendChild(buildMomentCard(item));
+        });
+    }
+
+    // ৫. ক্যাটাগরি ফিল্টার
     const filterBtns = document.querySelectorAll(".filter-btn");
     const filterCards = document.querySelectorAll(
         ".works-masonry-grid .card[data-category], .portfolio-grid .card[data-category], .natural-media-grid .natural-media-item[data-category]"
@@ -38,7 +301,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // ৩. পাশের ছবিতে যাওয়ার সুবিধাসহ লাইটবক্স
+    // ৬. পাশের ছবিতে যাওয়ার সুবিধাসহ লাইটবক্স
     const lightbox = document.createElement("div");
     lightbox.className = "lightbox hidden";
     lightbox.innerHTML = `
@@ -127,53 +390,7 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // সাধারণ YouTube লিংক (watch?v=... বা youtu.be/...) কে embed লিংকে রূপান্তর
-    function toYoutubeEmbedUrl(url) {
-        if (!url || !url.trim()) return "";
-        const raw = url.trim();
-        if (raw.includes("/embed/")) return raw;
-
-        try {
-            const parsed = new URL(raw);
-            if (parsed.hostname.includes("youtu.be")) {
-                const id = parsed.pathname.replace("/", "").trim();
-                return id ? `https://www.youtube.com/embed/${id}` : "";
-            }
-            if (parsed.hostname.includes("youtube.com")) {
-                const v = parsed.searchParams.get("v");
-                return v ? `https://www.youtube.com/embed/${v}` : "";
-            }
-        } catch {
-            return raw;
-        }
-        return raw;
-    }
-
-    // ৪. স্মরণীয় ঘটনার মোডাল (YouTube লিংক সাপোর্টসহ)
-    const MOMENTS_DATA = {
-        "farewell": {
-            date: "স্কুল জীবন",
-            title: "স্কুলের বিদায় অনুষ্ঠান",
-            story: "শিক্ষক, বন্ধু আর দীর্ঘদিনের পরিচিত প্রাঙ্গণ ছেড়ে নতুন পথে পা রাখার দিনটি ছিল আবেগ ও আনন্দে ভরা। এখানে সেই দিনের বিস্তারিত অনুভূতি ও স্মৃতিগুলো গুছিয়ে রাখবে।",
-            youtube: "",
-            photos: [
-                { src: "assets/Moments/farewell-1.jpg", alt: "স্কুলের বিদায় অনুষ্ঠান ১" },
-                { src: "assets/Moments/farewell-2.jpg", alt: "স্কুলের বিদায় অনুষ্ঠান ২" },
-                { src: "assets/Moments/farewell-3.jpg", alt: "স্কুলের বিদায় অনুষ্ঠান ৩" }
-            ]
-        },
-        "new-chapter": {
-            date: "নতুন যাত্রা",
-            title: "নতুন অধ্যায়ের শুরু",
-            story: "নতুন পরিবেশ, নতুন পড়াশোনা আর নতুন স্বপ্নের সাথে মানিয়ে নেওয়ার শুরুটা ছিল বেশ শিক্ষণীয়। নিচের ছবিগুলোতে ক্লিক করে বড় করে দেখো।",
-            youtube: "",
-            photos: [
-                { src: "assets/Moments/chapter-1.jpg", alt: "নতুন অধ্যায়ের শুরু ১" },
-                { src: "assets/Moments/chapter-2.jpg", alt: "নতুন অধ্যায়ের শুরু ২" }
-            ]
-        }
-    };
-
+    // ৭. স্মরণীয় ঘটনার মোডাল
     const momentModal = document.createElement("div");
     momentModal.className = "moment-modal hidden";
     momentModal.innerHTML = `
@@ -210,7 +427,6 @@ document.addEventListener("DOMContentLoaded", () => {
             modalPhotosEl.appendChild(img);
         });
 
-        // ছবির গ্রিডের ভেতরেই ছবির সমান সাইজে YouTube ভিডিও বসানো
         const uniqueEmbeds = [];
         embeds.forEach((iframeSrc) => {
             const embedUrl = toYoutubeEmbedUrl(iframeSrc);
@@ -245,84 +461,55 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // স্মরণীয় ঘটনার কার্ডে data-youtube থাকলে ছোট ছবিগুলোর মতো পরিমিত সাইজে YouTube প্লেয়ার যুক্ত করা
     document.querySelectorAll(".moments-page-grid .moment-card, .home-moments-grid .moment-card").forEach((card) => {
-        const ytRaw = card.getAttribute("data-youtube") || "";
-        const embedUrl = toYoutubeEmbedUrl(ytRaw);
-        const mediaGrid = card.querySelector(".moment-media-grid");
-
-        if (embedUrl && mediaGrid && !mediaGrid.querySelector("iframe")) {
-            const frame = document.createElement("iframe");
-            frame.src = embedUrl;
-            frame.title = card.getAttribute("data-title") || "YouTube ভিডিও";
-            frame.className = "moment-youtube-thumb";
-            frame.allow =
-                "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-            frame.referrerPolicy = "strict-origin-when-cross-origin";
-            frame.allowFullscreen = true;
-            mediaGrid.appendChild(frame);
+        let ytList = [];
+        try {
+            ytList = JSON.parse(card.getAttribute("data-youtubes") || "[]");
+        } catch {
+            ytList = [];
         }
-    });
+        const singleYt = card.getAttribute("data-youtube") || "";
+        if (!ytList.length && singleYt.trim()) ytList = [singleYt.trim()];
 
-    function openMomentModal(momentId) {
-        const data = MOMENTS_DATA[momentId];
-        if (!data) return;
-
-        modalDateEl.textContent = data.date || "";
-        modalTitleEl.textContent = data.title || "";
-        modalStoryEl.textContent = data.story || "";
-        renderModalMedia(
-            data.photos || [],
-            data.videos || [],
-            data.title,
-            data.youtube ? [data.youtube] : []
-        );
-
-        momentModal.classList.remove("hidden");
-    }
-
-    function openMomentCardModal(card) {
-        const dateText =
-            card.getAttribute("data-date") ||
-            card.querySelector(".moment-date")?.textContent.trim() ||
-            "";
-        const titleText =
-            card.getAttribute("data-title") ||
-            card.querySelector("h3")?.textContent.trim() ||
-            "";
-        const storyText =
-            card.getAttribute("data-story") ||
-            card.querySelector(".moment-excerpt, p")?.textContent.trim() ||
-            "";
-        const ytAttr = card.getAttribute("data-youtube") || "";
-
-        const photos = Array.from(card.querySelectorAll("img")).map((img) => ({
-            src: img.getAttribute("src"),
-            alt: img.getAttribute("alt") || titleText
-        }));
-
-        const embeds = [];
-        if (ytAttr.trim()) {
-            embeds.push(ytAttr.trim());
-        } else {
-            card.querySelectorAll("iframe").forEach((fr) => {
-                const s = fr.getAttribute("src");
-                if (s && !embeds.includes(s)) embeds.push(s);
+        const mediaGrid = card.querySelector(".moment-media-grid");
+        if (mediaGrid && ytList.length) {
+            ytList.forEach((rawYt) => {
+                const embedUrl = toYoutubeEmbedUrl(rawYt);
+                if (!embedUrl) return;
+                const frame = document.createElement("iframe");
+                frame.src = embedUrl;
+                frame.title = card.getAttribute("data-title") || "YouTube ভিডিও";
+                frame.className = "moment-youtube-thumb";
+                frame.allow =
+                    "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+                frame.referrerPolicy = "strict-origin-when-cross-origin";
+                frame.allowFullscreen = true;
+                mediaGrid.appendChild(frame);
             });
         }
 
-        modalDateEl.textContent = dateText;
-        modalTitleEl.textContent = titleText;
-        modalStoryEl.textContent = storyText;
-        renderModalMedia(photos, [], titleText, embeds);
+        card.addEventListener("click", (e) => {
+            if (e.target.closest("video, iframe, a")) return;
+            const dateText = card.getAttribute("data-date") || "";
+            const titleText = card.getAttribute("data-title") || "";
+            const storyText = card.getAttribute("data-story") || "";
 
-        momentModal.classList.remove("hidden");
-    }
+            const photos = Array.from(card.querySelectorAll("img")).map((img) => ({
+                src: img.getAttribute("src"),
+                alt: img.getAttribute("alt") || titleText
+            }));
+
+            modalDateEl.textContent = dateText;
+            modalTitleEl.textContent = titleText;
+            modalStoryEl.textContent = storyText;
+            renderModalMedia(photos, [], titleText, ytList);
+            momentModal.classList.remove("hidden");
+        });
+    });
 
     function closeMomentModal() {
-        const activeVideos = momentModal.querySelectorAll("video");
-        activeVideos.forEach((v) => v.pause());
-        momentModal.querySelector(".moment-modal-videos").innerHTML = "";
+        momentModal.querySelectorAll("video").forEach((v) => v.pause());
+        modalVideosEl.innerHTML = "";
         momentModal.classList.add("hidden");
     }
 
@@ -331,58 +518,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (e.target === momentModal) closeMomentModal();
     });
 
-    document.querySelectorAll(".moment-preview-card[data-moment-id]").forEach((card) => {
-        card.addEventListener("click", () => {
-            const id = card.getAttribute("data-moment-id");
-            openMomentModal(id);
-        });
-    });
-
-    document.querySelectorAll(".moments-page-grid .moment-card, .home-moments-grid .moment-card").forEach((card) => {
-        card.addEventListener("click", (e) => {
-            if (e.target.closest("video, iframe, a")) return;
-            openMomentCardModal(card);
-        });
-    });
-
-    // ৫. শুধুমাত্র শখের কাজের ভিডিও কার্ডে "বড় করে দেখুন" বাটন রাখা হলো (গ্যালারি ও হোমের ভিডিও কার্ডে নয়)
-    document.querySelectorAll(".works-masonry-grid .card[data-category='video'], .portfolio-grid .card[data-category='video']").forEach((item) => {
-        const titleText = item.querySelector("h3")?.textContent.trim() || "ভিডিও";
-        const descText = item.querySelector(".card-body p")?.textContent.trim() || "";
-        const tagText = item.querySelector(".tag")?.textContent.trim() || "ভিডিও";
-        const videoEl = item.querySelector("video");
-        const iframeEl = item.querySelector("iframe");
-
-        const videoSrc = videoEl
-            ? videoEl.getAttribute("data-src") || videoEl.querySelector("source")?.getAttribute("src")
-            : "";
-        const iframeSrc = iframeEl ? iframeEl.getAttribute("src") : "";
-
-        if (!videoSrc && !iframeSrc) return;
-
-        const expandBtn = document.createElement("button");
-        expandBtn.type = "button";
-        expandBtn.className = "btn secondary-btn";
-        expandBtn.textContent = "বড় করে দেখুন";
-        expandBtn.style.marginTop = "12px";
-        expandBtn.style.padding = "7px 14px";
-        expandBtn.style.fontSize = "0.88rem";
-
-        expandBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (videoEl) videoEl.pause();
-            modalDateEl.textContent = tagText;
-            modalTitleEl.textContent = titleText;
-            modalStoryEl.textContent = descText;
-            renderModalMedia([], videoSrc ? [videoSrc] : [], titleText, iframeSrc ? [iframeSrc] : []);
-            momentModal.classList.remove("hidden");
-        });
-
-        const targetContainer = item.querySelector(".card-body") || item;
-        targetContainer.appendChild(expandBtn);
-    });
-
-// ৬. পাসওয়ার্ড সুরক্ষিত বিস্তারিত তথ্য (private.html)
+    // ৮. পাসওয়ার্ড সুরক্ষিত বিস্তারিত তথ্য (private.html)
     const PASS_B64 = "MTIzNDU2"; // পাসওয়ার্ড: 123456
 
     const PRIVATE_RECORDS = [
