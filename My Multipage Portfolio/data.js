@@ -270,8 +270,8 @@ const GALLERY_DATA_LIST = [
     { type: "photo", src: "assets/Gallery/91.jpeg", alt: "গ্যালারির ছবি", showOnHome: false },
     { type: "photo", src: "assets/Gallery/92.jpeg", alt: "গ্যালারির ছবি", showOnHome: false },
     { type: "photo", src: "assets/Gallery/93.jpeg", alt: "গ্যালারির ছবি", showOnHome: false },
-    { type: "photo", src: "assets/Gallery/94.jpeg", alt: "গ্যালারির ছবি", showOnHome: false }
-    { type: "photo", src: "assets/Gallery/95.jpeg", alt: "গ্যালারির ছবি", showOnHome: true }
+    { type: "photo", src: "assets/Gallery/94.jpeg", alt: "গ্যালারির ছবি", showOnHome: false },
+    { type: "photo", src: "assets/Gallery/95.jpeg", alt: "গ্যালারির ছবি", showOnHome: true },
 ];
 
 // ৩. স্মরণীয় ঘটনা (Moments - moments.html ও index.html এর জন্য)
