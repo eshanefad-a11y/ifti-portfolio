@@ -401,8 +401,37 @@ document.addEventListener("DOMContentLoaded", () => {
         article.setAttribute("data-youtubes", JSON.stringify(ytList));
         article.setAttribute("data-youtube", ytList[0] || "");
 
-        const photosHtml = (item.photos || [])
-            .map((p) => `<img src="${p.src}" alt="${p.alt || item.title}" loading="lazy" decoding="async">`)
+        const allPhotos = Array.isArray(item.photos) ? item.photos : [];
+        article.setAttribute("data-all-photos", JSON.stringify(allPhotos));
+
+        let previewPhotos = allPhotos;
+        if (Array.isArray(rawItem.previewPhotos) && rawItem.previewPhotos.length > 0) {
+            previewPhotos = rawItem.previewPhotos
+                .map((idxOrSrc) => {
+                    if (typeof idxOrSrc === "number") return allPhotos[idxOrSrc];
+                    return allPhotos.find((p) => p.src === idxOrSrc) || { src: idxOrSrc, alt: item.title };
+                })
+                .filter(Boolean);
+        } else {
+            const limit = typeof rawItem.previewLimit === "number" ? rawItem.previewLimit : 4;
+            previewPhotos = allPhotos.slice(0, Math.max(0, limit));
+        }
+
+        const remainingCount = Math.max(0, allPhotos.length - previewPhotos.length);
+
+        const photosHtml = previewPhotos
+            .map((p, idx) => {
+                const isLastWithMore = remainingCount > 0 && idx === previewPhotos.length - 1;
+                if (isLastWithMore) {
+                    return `
+                        <div class="moment-preview-more">
+                            <img src="${p.src}" alt="${p.alt || item.title}" loading="lazy" decoding="async">
+                            <span class="moment-more-badge">+${remainingCount}</span>
+                        </div>
+                    `;
+                }
+                return `<img src="${p.src}" alt="${p.alt || item.title}" loading="lazy" decoding="async">`;
+            })
             .join("");
 
         article.innerHTML = `
@@ -656,10 +685,18 @@ document.addEventListener("DOMContentLoaded", () => {
                 const titleText = card.getAttribute("data-title") || "";
                 const storyText = card.getAttribute("data-story") || "";
 
-                const photos = Array.from(card.querySelectorAll("img")).map((img) => ({
-                    src: img.getAttribute("src"),
-                    alt: img.getAttribute("alt") || titleText
-                }));
+                let photos = [];
+                try {
+                    photos = JSON.parse(card.getAttribute("data-all-photos") || "[]");
+                } catch {
+                    photos = [];
+                }
+                if (!photos.length) {
+                    photos = Array.from(card.querySelectorAll("img")).map((img) => ({
+                        src: img.getAttribute("src"),
+                        alt: img.getAttribute("alt") || titleText
+                    }));
+                }
 
                 modalDateEl.textContent = dateText;
                 modalTitleEl.textContent = titleText;

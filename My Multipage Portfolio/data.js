@@ -170,26 +170,7 @@ const WORKS_DATA_LIST = [
             accentTitle: "Editing",
             desc: "Edited a video at my younger brother's request."
         }
-    },
-    {
-        id: "business-card-2",
-        showOnHome: false,
-        category: "design",
-        image: "assets/Design/6.jpeg",
-        youtube: "",
-        bn: {
-            tag: "ডিজাইন",
-            title: "বিসনেস কার্ড",
-            accentTitle: "ডিজাইন",
-            desc: "অনুশীলনের উদ্দেশ্যে তৈরি ডিজাইন।"
-        },
-        en: {
-            tag: "Design",
-            title: "Business Card",
-            accentTitle: "Design",
-            desc: "Design created for practice."
-        }
-    },
+    }
 ];
 
 // ২. গ্যালারি (Gallery - gallery.html ও index.html এর ক্যামেরাবন্দি মুহূর্ত)
@@ -297,6 +278,7 @@ const MOMENTS_DATA_LIST = [
     {
         id: "school-farewell",
         showOnHome: true,
+        previewLimit: 4,
         youtubes: [
             "https://youtu.be/H1pWNbD8E0w?si=eMuJiThmjtpKIKFG"
         ],
@@ -324,6 +306,8 @@ const MOMENTS_DATA_LIST = [
     {
         id: "victory-day-2026",
         showOnHome: true,
+        previewLimit: 4,
+        previewPhotos: [0,4,12,9], // অথবা ["assets/Moments/School/1.jpg", "..."]
         youtubes: [
             "https://youtu.be/aEecBRbCi1A"
         ],
