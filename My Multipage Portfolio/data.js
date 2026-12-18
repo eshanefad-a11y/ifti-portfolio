@@ -317,7 +317,10 @@ const MOMENTS_DATA_LIST = [
         // previewYoutubes: [0], // নির্দিষ্ট ভিডিওর ইনডেক্স বা লিংক দিতে চাইলে এই লাইনটি ব্যবহার করো
         youtubes: [
             "https://youtu.be/aEecBRbCi1A",
-            "https://youtu.be/Ye_FSGrQsH8?si=a1gp1dUseVkCdwQ3"
+            "https://youtu.be/Ye_FSGrQsH8?si=a1gp1dUseVkCdwQ3",
+            "https://youtu.be/SPzIyKpjYe8",
+            "https://youtube.com/shorts/iOFgf_X95yw?feature=share",
+            "https://www.youtube.com/live/ghyD9Q4rFfg?si=dEoFIs6DOzpIt4Yx",
         ],
         photos: [
             { src: "assets/Moments/16December2026/1.jpeg", alt: "16December2026 1" },
