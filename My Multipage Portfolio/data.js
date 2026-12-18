@@ -280,6 +280,9 @@ const MOMENTS_DATA_LIST = [
         id: "school-farewell",
         showOnHome: true,
         previewLimit: 4,
+        previewPhotos: [0, 1, 2, 3,], // অথবা ["assets/Moments/School/1.jpg", "..."]
+        previewVideoLimit: 1,
+        previewYoutubes: [0],
         youtubes: [
             "https://youtu.be/H1pWNbD8E0w?si=eMuJiThmjtpKIKFG"
         ],
@@ -294,7 +297,7 @@ const MOMENTS_DATA_LIST = [
         bn: {
             date: "১৬/০৪/২০২৬ খ্রীঃ",
             title: "স্কুলের বিদায় অনুষ্ঠান",
-            excerpt: "আবদুল মালেক মাস্টার কিন্ডারগার্টেন এন্ড হাই স্কুল থেকে ২০২৬ সালের SSC পরীক্ষা শেষে বিদায়ের স্মৃতি...",
+            excerpt: "আবদুল মালেক মাস্টার কিন্ডারগার্টেন এন্ড হাই স্কুল থেকে বিদায়ের স্মৃতি...",
             story: "সাধারণত মানুষ স্কুল লাইফের জন্য যে সময় পায় আমি সেই সময়ের অধিকাংশ সময় কওমী মাদরাসা নামক জেলখানায় বন্দি ছিলাম। তাই আমি আমার হাই স্কুল লাইফে শুধুমাত্র একটি স্কুলেই অধ্যায়নের সুযোগ পাই। স্কুলটি হচ্ছে আবদুল মালেক মাস্টার কিন্ডারগার্টেন এন্ড হাই স্কুল। এখানে আমি ২০২৪ সাল থেকে পড়াশোনা করি এবং ২০২৬ সালের SSC পরীক্ষা দেওয়ার মাধ্যমে আমার জীবনের একমাত্র হাই স্কুল থেকে বিদায় নেই যেখানে আমি মাত্র দুই বছর পড়াশোনা করি। যখন আমাদের বিদায় অনুষ্ঠান হয় আমার তখন মনে হচ্ছিলো আমি যেনো এইতো কিছুদিন আগে এই স্কুলে এসে ভর্তি হই। যদিও এই কথাটি সবাই বলে। আগে এই কথাটি শুনে অনেক হাসতাম। কিন্তু সেদিন আমি নিজেই উপলব্ধি করতে পারি এই কথার অর্থ। আমি খুব মিস করবো আমার সেই স্কুল যেখানে আমি আমার দুটি বছর কাটিয়েছি।"
         },
         en: {
@@ -308,9 +311,13 @@ const MOMENTS_DATA_LIST = [
         id: "victory-day-2026",
         showOnHome: true,
         previewLimit: 4,
-        previewPhotos: [0,4,12,9], // অথবা ["assets/Moments/School/1.jpg", "..."]
+        previewPhotos: [0, 4, 12, 9], // অথবা ["assets/Moments/School/1.jpg", "..."]
+        previewVideoLimit: 1, // কার্ডে সর্বোচ্চ ১টি ভিডিও প্রিভিউ হবে
+        previewYoutubes: [0],
+        // previewYoutubes: [0], // নির্দিষ্ট ভিডিওর ইনডেক্স বা লিংক দিতে চাইলে এই লাইনটি ব্যবহার করো
         youtubes: [
-            "https://youtu.be/aEecBRbCi1A"
+            "https://youtu.be/aEecBRbCi1A",
+            "https://youtu.be/Ye_FSGrQsH8?si=a1gp1dUseVkCdwQ3"
         ],
         photos: [
             { src: "assets/Moments/16December2026/1.jpeg", alt: "16December2026 1" },

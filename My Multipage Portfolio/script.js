@@ -374,7 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // ৪. data.js থেকে স্মরণীয় ঘটনা (Moments) রেন্ডার করা (একাধিক ভিডিও সাপোর্টসহ)
+    // ৪. data.js থেকে স্মরণীয় ঘটনা (Moments) রেন্ডার করা (একাধিক ভিডিও ও প্রিভিউ লিমিট সাপোর্টসহ)
     function getMomentYoutubeList(item) {
         const list = [];
         if (Array.isArray(item.youtubes)) {
@@ -400,6 +400,13 @@ document.addEventListener("DOMContentLoaded", () => {
         const ytList = getMomentYoutubeList(item);
         article.setAttribute("data-youtubes", JSON.stringify(ytList));
         article.setAttribute("data-youtube", ytList[0] || "");
+
+        if (Array.isArray(rawItem.previewYoutubes)) {
+            article.setAttribute("data-preview-youtubes", JSON.stringify(rawItem.previewYoutubes));
+        }
+        if (typeof rawItem.previewVideoLimit === "number") {
+            article.setAttribute("data-preview-video-limit", String(rawItem.previewVideoLimit));
+        }
 
         const allPhotos = Array.isArray(item.photos) ? item.photos : [];
         article.setAttribute("data-all-photos", JSON.stringify(allPhotos));
@@ -664,7 +671,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
             const mediaGrid = card.querySelector(".moment-media-grid");
             if (mediaGrid && ytList.length) {
-                ytList.forEach((rawYt) => {
+                let previewYtList = ytList;
+
+                const rawPreviewYt = card.getAttribute("data-preview-youtubes");
+                const rawYtLimit = card.getAttribute("data-preview-video-limit");
+
+                if (rawPreviewYt) {
+                    try {
+                        const parsed = JSON.parse(rawPreviewYt);
+                        if (Array.isArray(parsed) && parsed.length > 0) {
+                            previewYtList = parsed
+                                .map((idxOrUrl) => (typeof idxOrUrl === "number" ? ytList[idxOrUrl] : idxOrUrl))
+                                .filter(Boolean);
+                        }
+                    } catch {}
+                } else if (rawYtLimit !== null && rawYtLimit !== "") {
+                    const limitNum = Math.max(0, Number(rawYtLimit));
+                    previewYtList = ytList.slice(0, limitNum);
+                }
+
+                previewYtList.forEach((rawYt) => {
                     const embedUrl = toYoutubeEmbedUrl(rawYt);
                     if (!embedUrl) return;
                     const frame = document.createElement("iframe");
@@ -719,15 +745,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     // ৮. পাসওয়ার্ড সুরক্ষিত বিস্তারিত তথ্য (private.html)
-    const PASS_B64 = "MTIzNDU2"; // পাসওয়ার্ড: 123456
-
-    function decodeB64(b64Str) {
-        try {
-            return decodeURIComponent(escape(atob(b64Str)));
-        } catch {
-            return "";
-        }
-    }
+    // পাসওয়ার্ড বদলাতে চাইলে শুধু নিচের লাইনের লেখাটি পরিবর্তন করো:
+    const PRIVATE_PASSWORD = "135791";
 
     const privateForm = document.getElementById("private-lock-form");
     const privateInput = document.getElementById("private-pass-input");
@@ -773,9 +792,8 @@ document.addEventListener("DOMContentLoaded", () => {
         privateForm.addEventListener("submit", (e) => {
             e.preventDefault();
             const entered = privateInput.value.trim();
-            const correctPass = decodeB64(PASS_B64);
 
-            if (entered === correctPass) {
+            if (entered === PRIVATE_PASSWORD) {
                 renderPrivateRows();
                 privateDetails.classList.remove("hidden");
                 if (privateError) privateError.textContent = "";
